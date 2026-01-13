@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>In So Many Words | Online Bookstore</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background-color: #faf9f7;
+      color: #222;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #eee;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      margin: 0 12px;
+      text-decoration: none;
+      color: #222;
+      font-weight: 500;
+    }
+
+    .hero {
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #555;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 28px;
+      background: #222;
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 26px;
+      margin-bottom: 30px;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .book-card {
+      background: #fff;
+      border: 1px solid #eee;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .book-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .book-card p {
+      margin: 6px 0;
+      font-size: 15px;
+    }
+
+    .book-card button {
+      margin-top: 15px;
+      padding: 10px 18px;
+      border: none;
+      background: #222;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+      color: #777;
+      border-top: 1px solid #eee;
+      background: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>In So Many Words</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Curated Reads. Cozy Finds.</h2>
+    <p>Thoughtfully selected books for slow, intentional reading.</p>
+    <a class="btn" href="#shop">Browse Books</a>
+  </section>
+
+  <section id="shop">
+    <h2 class="section-title">Shop Books</h2>
+
+    <div class="book-grid">
+      <div class="book-card">
+        <h3>The Midnight Library</h3>
+        <p>Paperback</p>
+        <p><strong>R199</strong></p>
+        <button onclick="orderNow('The Midnight Library')">Order via WhatsApp</button>
+      </div>
+
+      <div class="book-card">
+        <h3>Atomic Habits</h3>
+        <p>Paperback</p>
+        <p><strong>R229</strong></p>
+        <button onclick="orderNow('Atomic Habits')">Order via WhatsApp</button>
+      </div>
+
+      <div class="book-card">
+        <h3>Book Lovers</h3>
+        <p>Paperback</p>
+        <p><strong>R189</strong></p>
+        <button onclick="orderNow('Book Lovers')">Order via WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About</h2>
+    <p style="text-align:center; max-width:700px; margin:auto;">
+      In So Many Words is an independent online bookstore offering curated
+      reads, monthly specials, bundles, and clearance finds — designed for
+      readers who value intention, comfort, and meaning.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <p style="text-align:center;">
+      Email: hello@insomanywords.co.za<br>
+      WhatsApp orders available
+    </p>
+  </section>
+
+  <footer>
+    © 2026 In So Many Words. All rights reserved.
+  </footer>
+
+  <script>
+    function orderNow(bookTitle) {
+      const phoneNumber = "27624860383"; // REPLACE with your WhatsApp number
+      const message = encodeURIComponent(
+        "Hi, I would like to order: " + bookTitle
+      );
+
+      window.open(
+        "https://wa.me/" + phoneNumber + "?text=" + message,
+        "_blank"
+      );
+    }
+  </script>
+
+</body>
+</html>
